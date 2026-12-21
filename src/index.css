@@ -1,0 +1,236 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Source Serif 4", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-page);
+  --color-surface: var(--bg-surface);
+  --color-soft: var(--bg-soft);
+  --color-hover: var(--bg-hover);
+  --color-footer: var(--bg-footer);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-body: var(--text-body);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-ink-subtle: var(--text-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+}
+
+/* 1. Yellowish (default — classic WordPress soft yellow paper + crisp white cards + WP charcoal ink) */
+:root,
+:root[data-theme="yellowish"] {
+  --bg-page: #FCF6C4;
+  --bg-surface: #FFFFFF;
+  --bg-soft: #F9F2B4;
+  --bg-hover: #F5EC9D;
+  --bg-footer: #F7F1B8;
+  --border: #E5DC9A;
+  --border-strong: #D1C56E;
+  --text-primary: #1D2327;
+  --text-body: #2C3338;
+  --text-secondary: #444B50;
+  --text-muted: #5F666B;
+  --text-subtle: #7A8186;
+  --accent: #7D6600;
+  --accent-hover: #5E4D00;
+  --accent-fg: #FFFFFF;
+}
+
+/* 2. Pure White */
+:root[data-theme="pure-white"] {
+  --bg-page: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-soft: #F5F5F5;
+  --bg-hover: #EAEAEA;
+  --bg-footer: #F7F7F7;
+  --border: #E5E5E5;
+  --border-strong: #CFCFCF;
+  --text-primary: #111111;
+  --text-body: #2C2C2C;
+  --text-secondary: #444444;
+  --text-muted: #626262;
+  --text-subtle: #7A7A7A;
+  --accent: #1A1A1A;
+  --accent-hover: #333333;
+  --accent-fg: #FFFFFF;
+}
+
+/* 3. Bluish */
+:root[data-theme="bluish"] {
+  --bg-page: #EAF2FC;
+  --bg-surface: #F7FBFF;
+  --bg-soft: #DAE8FA;
+  --bg-hover: #C9DEF7;
+  --bg-footer: #D6E5F7;
+  --border: #B7D0EC;
+  --border-strong: #92B5DF;
+  --text-primary: #0F233D;
+  --text-body: #1E385A;
+  --text-secondary: #2E4E76;
+  --text-muted: #4A6A91;
+  --text-subtle: #6080A6;
+  --accent: #1D4ED8;
+  --accent-hover: #1E40AF;
+  --accent-fg: #FFFFFF;
+}
+
+/* 4. Pinkish */
+:root[data-theme="pinkish"] {
+  --bg-page: #FCEBF2;
+  --bg-surface: #FFF7FA;
+  --bg-soft: #F8D8E6;
+  --bg-hover: #F2C4D9;
+  --bg-footer: #F6D3E2;
+  --border: #E9B4CB;
+  --border-strong: #D98FAF;
+  --text-primary: #3A1426;
+  --text-body: #522138;
+  --text-secondary: #6B314C;
+  --text-muted: #854663;
+  --text-subtle: #9C5C79;
+  --accent: #BE185D;
+  --accent-hover: #9D174D;
+  --accent-fg: #FFFFFF;
+}
+
+/* 5. Redish */
+:root[data-theme="redish"] {
+  --bg-page: #FCECEB;
+  --bg-surface: #FFF7F6;
+  --bg-soft: #F8D6D4;
+  --bg-hover: #F2C0BD;
+  --bg-footer: #F6D1CE;
+  --border: #E8B0AC;
+  --border-strong: #D78B85;
+  --text-primary: #3D1210;
+  --text-body: #561F1C;
+  --text-secondary: #702D2A;
+  --text-muted: #8B423E;
+  --text-subtle: #A35854;
+  --accent: #B91C1C;
+  --accent-hover: #991B1B;
+  --accent-fg: #FFFFFF;
+}
+
+/* 6. Dark Greenish */
+:root[data-theme="dark-greenish"] {
+  --bg-page: #0B1A14;
+  --bg-surface: #12271F;
+  --bg-soft: #183328;
+  --bg-hover: #214436;
+  --bg-footer: #0F211A;
+  --border: #264C3D;
+  --border-strong: #356653;
+  --text-primary: #ECFDF5;
+  --text-body: #D1FAE5;
+  --text-secondary: #A7F3D0;
+  --text-muted: #7DCBA7;
+  --text-subtle: #62B08D;
+  --accent: #34D399;
+  --accent-hover: #6EE7B7;
+  --accent-fg: #072117;
+}
+
+/* 7. Light Greenish */
+:root[data-theme="light-greenish"] {
+  --bg-page: #EAF7EE;
+  --bg-surface: #F7FDF9;
+  --bg-soft: #D5EFDC;
+  --bg-hover: #C2E6CC;
+  --bg-footer: #D0ECDA;
+  --border: #AAD7B7;
+  --border-strong: #81BE93;
+  --text-primary: #112C1B;
+  --text-body: #1F442D;
+  --text-secondary: #2E5B3E;
+  --text-muted: #447556;
+  --text-subtle: #588C6B;
+  --accent: #15803D;
+  --accent-hover: #166534;
+  --accent-fg: #FFFFFF;
+}
+
+/* 8. Blakish */
+:root[data-theme="blakish"] {
+  --bg-page: #0B0B0C;
+  --bg-surface: #161618;
+  --bg-soft: #1F1F23;
+  --bg-hover: #2A2A30;
+  --bg-footer: #121214;
+  --border: #2C2C33;
+  --border-strong: #3F3F48;
+  --text-primary: #F5F5F7;
+  --text-body: #DFDFE4;
+  --text-secondary: #C4C4CC;
+  --text-muted: #9B9BA6;
+  --text-subtle: #7E7E8A;
+  --accent: #F5F5F7;
+  --accent-hover: #DCDCE2;
+  --accent-fg: #0B0B0C;
+}
+
+/* 9. Orangish */
+:root[data-theme="orangish"] {
+  --bg-page: #FFF0E0;
+  --bg-surface: #FFF9F2;
+  --bg-soft: #FDE0C2;
+  --bg-hover: #FACFA2;
+  --bg-footer: #FCDBB8;
+  --border: #F0BE8D;
+  --border-strong: #DF9C5B;
+  --text-primary: #3A1E05;
+  --text-body: #542D0C;
+  --text-secondary: #6F3D13;
+  --text-muted: #8C5120;
+  --text-subtle: #A66833;
+  --accent: #C2410C;
+  --accent-hover: #9A3412;
+  --accent-fg: #FFFFFF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media print {
+  header,
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

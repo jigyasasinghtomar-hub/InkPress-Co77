@@ -1,0 +1,35 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /auth
+Disallow: /dashboard
+Disallow: /settings
+Disallow: /write
+Disallow: /edit
+Disallow: /bookmarks
+Disallow: /reading-history
+Disallow: /following
+Disallow: /collections/my
+Disallow: /notifications
+Disallow: /messages
+Disallow: /search
+Disallow: /api
+
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+Disallow: /auth
+Disallow: /dashboard
+Disallow: /settings
+Disallow: /write
+Disallow: /edit
+Disallow: /bookmarks
+Disallow: /reading-history
+Disallow: /following
+Disallow: /collections/my
+Disallow: /notifications
+Disallow: /messages
+Disallow: /search
+Disallow: /api
+
+Sitemap: https://inkpress-co.ai.studio/sitemap.xml

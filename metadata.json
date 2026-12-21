@@ -1,0 +1,8 @@
+{
+  "name": "InkPress&Co",
+  "description": "A free, independent editorial blogging and content-publishing community with multi-author publishing, reading collections, analytics, and Gemini AI writing tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

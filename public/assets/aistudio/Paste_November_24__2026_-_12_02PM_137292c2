@@ -1,0 +1,1336 @@
+# MASTER PROMPT: BUILD A COMPLETE, PROFESSIONAL, FREE BLOGGING AND CONTENT-COMMUNITY PLATFORM
+
+Act as an expert full-stack software engineer, senior UI/UX designer, database architect, cybersecurity engineer and AI integration specialist.
+
+Build a complete, professional, modern blogging and publishing platform. It must be a genuine working web application with separate pages, frontend, backend, APIs, database, authentication, content management, AI functionality, dashboards and responsive design.
+
+Do not create just a landing page or a static frontend demonstration.
+
+# 1. MAIN PURPOSE AND WEBSITE RULES
+
+Create a free blogging and content-publishing community where people can:
+
+- Read blogs and articles.
+- Discover writers and authors.
+- Create accounts.
+- Write and publish articles.
+- Follow authors.
+- Interact with readers.
+- Save articles to personal collections.
+- Discover content through categories and tags.
+- Manage profiles and writing portfolios.
+
+### Mandatory rules
+
+1. Every visitor must have two options:
+   - Sign in / Create an account.
+   - Continue as a guest.
+
+2. Guests can explore the website, read public articles, search, browse categories, view public profiles and share article links without registering.
+
+3. Registered users can publish articles, comment, like, follow authors, bookmark content and manage their profiles.
+
+4. The entire platform must be free for users.
+
+5. Do not introduce advertisements, donations, tips, payment gateways, paid subscriptions, premium memberships, paywalls or paid articles.
+
+6. Do not display fake payment pages or upgrade buttons.
+
+7. Every major feature must have its own dedicated page or dashboard section.
+
+8. All buttons, navigation links, forms, filters and interactive elements must work.
+
+9. Use a real database instead of treating hardcoded demonstration data as actual user information.
+
+10. Keep the design professional, elegant and easy to navigate.
+
+# 2. WEBSITE DESIGN AND VISUAL IDENTITY
+
+Create a highly aesthetic, elegant, modern editorial-style blogging website.
+
+The design should communicate creativity, literature, technology, knowledge and community.
+
+### Design direction
+
+- Modern editorial magazine layouts.
+- Minimalist professional interface.
+- Beautiful typography.
+- Generous whitespace.
+- Elegant article cards.
+- Attractive author profiles.
+- Professional dashboards.
+- Smooth and subtle animations.
+- Carefully designed reading interfaces.
+
+### Visual requirements
+
+- Sophisticated colour palette.
+- Light and dark modes.
+- Readable typography.
+- Consistent spacing and alignment.
+- Attractive article cover images.
+- Professional icons.
+- Subtle hover effects.
+- Smooth transitions.
+- No excessive neon colours or distracting gradients.
+- No generic AI-generated template appearance.
+- Consistent design system across every page.
+
+### Homepage
+
+Include:
+
+1. Professional navigation bar.
+2. Website logo and name.
+3. Global search bar.
+4. Explore section.
+5. Featured articles.
+6. Trending articles.
+7. Latest publications.
+8. Editor's picks.
+9. Popular categories.
+10. Recommended reading.
+11. Featured authors.
+12. Recently published articles.
+13. Popular tags.
+14. Newsletter section when configured.
+15. Professional footer.
+
+# 3. USER AUTHENTICATION AND GUEST ACCESS
+
+Create a complete authentication system.
+
+### Authentication features
+
+- Email and password registration.
+- Email and password login.
+- Logout.
+- Google authentication.
+- Forgot-password functionality.
+- Password reset.
+- Email verification.
+- Two-factor authentication where properly supported.
+- Secure session management.
+- Unique usernames.
+- Profile creation.
+- Profile picture.
+- Cover photo.
+- Biography.
+- Social media links.
+- Public profile URL.
+- Privacy settings.
+- Account deactivation.
+- Account deletion.
+- Personal dashboard.
+
+### Guest mode
+
+Guests must be able to:
+
+- Access the homepage.
+- Browse public articles.
+- Read complete public articles.
+- Search content.
+- Explore categories and tags.
+- View public author profiles.
+- Share article links.
+- Change light and dark modes.
+
+When guests try to use a restricted feature, display a clear and attractive sign-in prompt.
+
+Example:
+
+"Create your free account to publish articles, follow authors, save bookmarks and join the discussion."
+
+Never force people to register just to read public articles.
+
+# 4. USER ROLES AND PERMISSIONS
+
+Implement role-based access control.
+
+Roles:
+
+1. Guest – browse public content.
+2. Registered Reader – interact with articles and manage reading lists.
+3. Author – create and publish articles.
+4. Moderator – manage reported and inappropriate content.
+5. Administrator – manage the complete website.
+
+Any registered user should be able to become an author without paying.
+
+Only authorised administrators can grant moderator and administrator permissions.
+
+# 5. BLOG WRITING AND PUBLISHING SYSTEM
+
+Create a professional article editor.
+
+### Editor features
+
+- Rich text editor.
+- Write, edit and delete articles.
+- Save drafts.
+- Automatic saving.
+- Publish immediately.
+- Schedule publishing.
+- Preview before publishing.
+- Markdown support.
+- Secure HTML sanitisation.
+- Insert images and videos.
+- Embed YouTube videos.
+- Add hyperlinks.
+- Tables.
+- Code snippets.
+- Quotations.
+- Citations and references.
+- Headings and subheadings.
+- Image captions.
+- Article cover images.
+- Thumbnails.
+- Categories and tags.
+- SEO-friendly URL slugs.
+- Word counter.
+- Reading-time calculator.
+- Revision history.
+- Restore previous versions.
+- Duplicate articles.
+- Import and export articles.
+- Add co-authors.
+- Public, private and unlisted visibility.
+
+### Publishing statuses
+
+- Draft.
+- Scheduled.
+- Published.
+- Private.
+- Unlisted.
+- Archived.
+
+Create a beautiful writing workspace with live preview and publishing controls.
+
+Never lose writing due to accidental navigation or refreshing. Implement reliable autosaving and recovery.
+
+# 6. ARTICLE DISCOVERY
+
+Create dynamic discovery sections:
+
+- Featured articles.
+- Trending blogs.
+- Latest articles.
+- Most popular articles.
+- Editor's picks.
+- Recommended articles.
+- Recently published blogs.
+- Most viewed blogs.
+- Most liked blogs.
+- Most commented blogs.
+- Featured authors.
+- Popular categories.
+- Recently updated articles.
+- Related articles.
+- Random article discovery.
+- Reading collections.
+
+Fetch article information from the actual database.
+
+Recommendations should be based on genuine reading interests and engagement signals where possible.
+
+# 7. CATEGORIES AND TAGS
+
+Provide a complete category and tag system.
+
+Example categories:
+
+- Technology.
+- Programming.
+- Artificial Intelligence.
+- Science.
+- Education.
+- Literature.
+- Books.
+- History.
+- Philosophy.
+- Psychology.
+- Health and Wellness.
+- Travel.
+- Food.
+- Cooking.
+- Lifestyle.
+- Fashion.
+- Beauty.
+- Environment.
+- Business.
+- Finance.
+- Culture.
+- Personal Development.
+- Art and Creativity.
+- News and Opinions.
+
+Features:
+
+- Unlimited categories.
+- Subcategories.
+- Multiple tags per article.
+- Category descriptions.
+- Category images.
+- Category-wise article listings.
+- Tag-wise article listings.
+- Popular tags.
+- Trending topics.
+- Category filters.
+- Follow categories.
+- Category-based recommendations.
+
+Every category and tag must have its own listing page.
+
+# 8. READING EXPERIENCE
+
+Build a premium-quality reading experience without charging users.
+
+Features:
+
+- Clean reading interface.
+- Distraction-free reading mode.
+- Light and dark modes.
+- Adjustable font size.
+- Adjustable font style.
+- Adjustable reading width.
+- Estimated reading time.
+- Automatic table of contents.
+- Bookmark articles.
+- Save for later.
+- Highlight paragraphs.
+- Personal reading history.
+- Continue reading.
+- Text-to-speech.
+- Article translation.
+- Print articles.
+- Download articles as PDF.
+- Social media sharing.
+- Reading progress indicator.
+- Related articles.
+
+Ensure excellent readability on desktop, tablet and mobile.
+
+# 9. SOCIAL INTERACTION AND COMMUNITY
+
+Implement:
+
+- Like and unlike articles.
+- Comment on articles.
+- Reply to comments.
+- Nested comment threads.
+- Edit and delete comments.
+- Report inappropriate comments.
+- Follow and unfollow authors.
+- Share articles.
+- Copy article links.
+- Clap or applaud articles.
+- Emoji reactions.
+- Mention other users.
+- Author responses.
+- User reading lists.
+- Community discussions.
+- Private messaging with proper security and abuse reporting.
+
+Guests can view public discussions but must sign in to participate.
+
+Prevent duplicate reactions and validate comment submissions on the backend.
+
+# 10. ADVANCED SEARCH AND FILTERING
+
+Create a global search engine.
+
+Search by:
+
+- Article title.
+- Article content.
+- Keywords.
+- Authors.
+- Categories.
+- Tags.
+- Publication dates.
+
+Include:
+
+- Search autocomplete.
+- Search suggestions.
+- Advanced filters.
+- Search history for signed-in users.
+- Typo-tolerant search where supported.
+- Related search suggestions.
+- Newest-first sorting.
+- Oldest-first sorting.
+- Popularity sorting.
+- Relevance sorting.
+- Category filters.
+- Tag filters.
+- Author filters.
+- Date filters.
+- Pagination or efficient infinite scrolling.
+
+Search must query actual database content.
+
+# 11. AUTHOR DASHBOARD
+
+Create a personal dashboard for every author.
+
+### Overview
+
+Display:
+
+- Total published articles.
+- Total drafts.
+- Total views.
+- Unique visitors where measurable.
+- Likes.
+- Comments.
+- Followers.
+- Article performance.
+- Most popular articles.
+- Traffic sources where available.
+
+### Content management
+
+- All articles.
+- Published articles.
+- Drafts.
+- Scheduled articles.
+- Archived articles.
+- Create new article.
+- Edit articles.
+- Delete articles.
+
+### Analytics
+
+- Daily views.
+- Weekly views.
+- Monthly views.
+- Engagement statistics.
+- Article performance comparisons.
+- Popular articles.
+- Follower growth.
+- Exportable reports.
+
+### Additional sections
+
+- Manage comments.
+- Manage followers.
+- Manage profile.
+- Manage reading collections.
+- Manage newsletter subscribers where configured.
+- Manage scheduled articles.
+
+Use actual database information for dashboard statistics.
+
+# 12. ADMINISTRATOR DASHBOARD
+
+Create a separate, protected administration panel.
+
+### User management
+
+- View all users.
+- Search users.
+- Manage authors.
+- Verify authors.
+- Suspend accounts.
+- Ban accounts.
+- Restore accounts.
+- Manage user roles.
+- Review account reports.
+
+### Article management
+
+- View all articles.
+- Approve or reject submissions when moderation is enabled.
+- Edit or remove inappropriate content.
+- Feature selected articles.
+- Manage article visibility.
+- Manage reported content.
+- Manage categories and tags.
+
+### Community management
+
+- Manage comments.
+- Review reports.
+- Remove spam.
+- Manage discussions.
+- Handle complaints.
+
+### Website management
+
+- Manage homepage sections.
+- Manage banners.
+- Manage website pages.
+- Manage SEO settings.
+- Website analytics.
+- Website configuration.
+- Audit logs.
+- Backup and restore procedures.
+- Spam detection.
+- Role and permission management.
+
+Protect all administrative routes and APIs.
+
+# 13. NOTIFICATION SYSTEM
+
+Create a functional notification centre.
+
+Notifications for:
+
+- New followers.
+- New likes.
+- New comments.
+- Comment replies.
+- Mentions.
+- New articles from followed authors.
+- Publication confirmations.
+- Scheduled publication reminders.
+- Admin announcements.
+- Community activity.
+
+Support:
+
+- In-app notifications.
+- Read and unread statuses.
+- Mark all as read.
+- Notification preferences.
+- Email notifications when configured.
+- Browser push notifications where supported.
+
+Only generate notifications from genuine events.
+
+# 14. SEO AND GOOGLE VISIBILITY
+
+Implement:
+
+- SEO-friendly URLs.
+- Custom meta titles.
+- Meta descriptions.
+- Image alt text.
+- XML sitemap.
+- Robots.txt.
+- Canonical URLs.
+- Open Graph metadata.
+- Twitter/X cards.
+- Article structured data.
+- Breadcrumb navigation.
+- Internal linking suggestions.
+- Automatic sitemap updates.
+- Mobile-friendly pages.
+- Fast loading.
+- Google Search Console integration support.
+- Google Analytics integration support.
+- Social media previews.
+
+Every public article should have appropriate individual SEO metadata.
+
+# 15. GEMINI API INTEGRATION – IMPORTANT
+
+Integrate Google's Gemini API as a real working AI engine throughout the website.
+
+This is an important part of the project.
+
+Use the official Google Gen AI JavaScript/TypeScript SDK:
+
+`@google/genai`
+
+Do not use outdated or deprecated Gemini SDKs.
+
+### API configuration
+
+Use these environment variables:
+
+`GEMINI_API_KEY=YOUR_NEW_GEMINI_API_KEY`
+
+`GEMINI_MODEL=YOUR_SUPPORTED_GEMINI_MODEL`
+
+The API key must be supplied through a secure server-side environment variable or the deployment platform's secret manager.
+
+I will configure the newly generated Gemini API key separately.
+
+Important security requirements:
+
+- Never hardcode the API key in frontend code.
+- Never expose it through browser-accessible environment variables such as NEXT_PUBLIC_GEMINI_API_KEY.
+- Never include the key in HTML, client-side JavaScript, GitHub or public repositories.
+- Never print the key in console logs or error messages.
+- Never send the key to the browser.
+- Do not include the real API key in generated documentation or source code.
+- Use a server-only Gemini client.
+- Use `.env.local` for local development and deployment secrets for production.
+- Add `.env.local` to `.gitignore`.
+- Create an `.env.example` file with placeholder values only.
+
+### Gemini SDK implementation
+
+Create a central server-side Gemini integration, for example:
+
+`src/lib/gemini.ts`
+
+Use the official SDK and initialise the client using the server-side environment variable.
+
+The implementation should follow this pattern:
+
+```typescript
+import { GoogleGenAI } from "@google/genai";
+
+const apiKey = process.env.GEMINI_API_KEY;
+
+if (!apiKey) {
+  throw new Error("Gemini API key is not configured.");
+}
+
+export const gemini = new GoogleGenAI({
+  apiKey
+});
+```
+
+Use the model specified by `GEMINI_MODEL`.
+
+Do not assume a model name is available indefinitely. Verify that the selected model is supported by the current Gemini API and the supplied key.
+
+Implement a reusable server-side function for sending prompts and receiving Gemini responses.
+
+### Gemini-powered features
+
+Integrate Gemini into the following website tools.
+
+**A. AI Writing Assistant**
+
+- Generate blog titles.
+- Generate blog introductions.
+- Generate article outlines.
+- Expand paragraphs.
+- Rewrite paragraphs.
+- Improve sentence structure.
+- Correct grammar.
+- Suggest vocabulary.
+- Change writing tone.
+- Improve clarity.
+- Continue an unfinished paragraph.
+- Generate conclusions.
+- Suggest headings and subheadings.
+- Generate article summaries.
+
+**B. AI SEO Assistant**
+
+- Generate SEO titles.
+- Generate meta descriptions.
+- Suggest keywords.
+- Suggest related keywords.
+- Generate article tags.
+- Recommend relevant categories.
+- Suggest SEO-friendly slugs.
+- Analyse title quality.
+- Suggest internal links to existing relevant articles.
+
+**C. AI Article Assistant**
+
+- Summarise lengthy articles.
+- Extract key points.
+- Create bullet-point summaries.
+- Generate reading notes.
+- Suggest related articles.
+- Create FAQs from article content.
+- Explain complex paragraphs in simpler language.
+- Generate study questions from educational content.
+
+**D. AI Translation Assistant**
+
+Allow users to request translation of articles into supported languages.
+
+Include:
+
+- Hindi.
+- English.
+- Bengali.
+- Tamil.
+- Telugu.
+- Marathi.
+- Gujarati.
+- Kannada.
+- Malayalam.
+- Punjabi.
+- Urdu.
+- Other languages supported by the selected model.
+
+Preserve the meaning, headings and formatting as much as possible.
+
+Clearly label translated content and allow authors to review it before publishing.
+
+**E. AI Research Assistant**
+
+- Summarise supplied research material.
+- Explain difficult concepts.
+- Extract important arguments.
+- Identify claims requiring citations.
+- Organise user-provided references.
+- Suggest questions for further research.
+
+Never invent academic citations, research papers, URLs or statistics.
+
+Clearly distinguish generated suggestions from verified sources.
+
+**F. AI Article Discovery Assistant**
+
+Create an AI-powered chatbot that helps visitors find articles.
+
+Example questions:
+
+- Find articles about artificial intelligence.
+- Show blogs about psychology.
+- Recommend beginner-friendly programming articles.
+- Find literature-related articles.
+- Summarise the main topics covered by this website.
+- Find articles written by a particular author.
+
+The chatbot must search actual published website content and use retrieved articles as its source.
+
+It must not invent articles that do not exist.
+
+**G. AI Readability Assistant**
+
+- Check sentence complexity.
+- Suggest shorter sentences.
+- Identify repetitive words.
+- Suggest better headings.
+- Explain difficult terminology.
+- Provide readability suggestions.
+
+**H. AI Image Assistance**
+
+- Suggest suitable article images.
+- Generate image descriptions.
+- Suggest image captions.
+- Create accessible alt text.
+
+Actual image generation must only be enabled if a supported image-generation model and API capability are available. Do not pretend ordinary text generation creates an image.
+
+**I. AI Moderation Assistance**
+
+- Detect potentially harmful content.
+- Identify spam-like comments.
+- Flag suspicious submissions.
+- Identify abusive language.
+- Recommend content for moderator review.
+
+AI moderation must assist human moderators rather than automatically making irreversible account-ban decisions.
+
+### Gemini interface design
+
+Create a separate dedicated AI writing workspace.
+
+Route:
+
+`/ai-assistant`
+
+Create a clean interface with:
+
+- AI writing assistant.
+- Title generator.
+- Outline generator.
+- Rewrite tool.
+- Grammar checker.
+- Summariser.
+- Translation tool.
+- SEO assistant.
+- Research assistant.
+- Article discovery chatbot.
+
+Also provide contextual AI buttons inside the blog editor.
+
+For example:
+
+"Improve this paragraph"
+
+"Generate an introduction"
+
+"Suggest five titles"
+
+"Summarise this article"
+
+"Generate SEO metadata"
+
+Display AI results in a separate editable area.
+
+Never automatically overwrite the author's original writing.
+
+Allow authors to review, edit, copy or insert generated suggestions.
+
+### Gemini backend architecture
+
+Create secure API endpoints such as:
+
+- `/api/ai/generate-title`
+- `/api/ai/generate-outline`
+- `/api/ai/rewrite`
+- `/api/ai/grammar`
+- `/api/ai/summarise`
+- `/api/ai/translate`
+- `/api/ai/seo`
+- `/api/ai/chat`
+- `/api/ai/moderate`
+
+All requests must go through server-side code.
+
+Implement:
+
+- Input validation.
+- Request size limits.
+- Authentication and permissions.
+- Rate limiting.
+- Per-user usage limits.
+- Error handling.
+- API quota handling.
+- Request timeouts.
+- Appropriate output validation.
+- Safe rendering of generated content.
+- Protection against prompt injection.
+- Privacy-conscious data handling.
+
+Do not expose private drafts, personal messages or account information to Gemini unnecessarily.
+
+Do not send sensitive personal information to the API without appropriate user consent.
+
+### Free usage requirements
+
+The website itself must remain free for all users.
+
+Gemini API usage must be controlled with reasonable request limits to prevent abuse and unexpected API consumption.
+
+Do not assume the Gemini API has unlimited free usage.
+
+Do not activate paid billing automatically.
+
+If the API quota is exhausted, show an honest message:
+
+"AI assistance is temporarily unavailable. Please try again later."
+
+The rest of the blogging website must continue working normally.
+
+AI features must be optional and must fail gracefully if the API is not configured.
+
+AI-generated articles must always require author review before publication.
+
+Do not claim plagiarism detection unless a real plagiarism-detection service is connected and has returned a genuine result.
+
+# 16. NEWSLETTER AND EMAIL FEATURES
+
+Create a free newsletter system.
+
+Features:
+
+- Newsletter subscription.
+- Unsubscribe functionality.
+- Author-specific newsletters.
+- Weekly and monthly digests.
+- Email verification.
+- New article alerts.
+- Subscriber management.
+- Newsletter templates.
+- Email campaign analytics where available.
+
+Use a configurable email delivery provider.
+
+Do not claim emails were delivered unless the email provider confirms delivery.
+
+No paid newsletter memberships.
+
+# 17. SECURITY AND PRIVACY
+
+Implement:
+
+- HTTPS-ready configuration.
+- Secure password hashing.
+- SQL injection protection.
+- XSS protection.
+- CSRF protection where applicable.
+- Rate limiting.
+- CAPTCHA or equivalent abuse protection where configured.
+- Secure file uploads.
+- Server-side validation.
+- Role-based access control.
+- Secure session management.
+- Two-factor authentication where supported.
+- Privacy policy.
+- Terms and conditions.
+- Cookie consent where necessary.
+- User data export.
+- Account deletion.
+- Audit logs.
+- Automated backups where supported.
+
+Protect private drafts, messages and account settings with server-side authorisation and appropriate database-level permissions.
+
+# 18. RESPONSIVE DESIGN AND ACCESSIBILITY
+
+Support:
+
+- Desktop.
+- Laptops.
+- Tablets.
+- Android phones.
+- iPhones.
+
+Implement:
+
+- Fully responsive layouts.
+- Mobile-friendly navigation.
+- Mobile-friendly article editor.
+- Fast mobile loading.
+- Progressive Web App support where practical.
+- Keyboard navigation.
+- Screen-reader compatibility.
+- Accessible colour contrast.
+- Image alt text.
+- Adjustable typography.
+- Multilingual interface architecture.
+
+Avoid horizontal overflow and broken layouts.
+
+# 19. ADVANCED COMMUNITY FEATURES
+
+Provide architecture and implement where practical:
+
+- Author verification.
+- Guest blogging.
+- Collaborative writing.
+- Writing challenges.
+- Reading streaks.
+- Community groups.
+- Reading collections.
+- Audio blogs.
+- Video blogs.
+- Live discussions.
+- Article series.
+- Research references.
+- Citations and source lists.
+- Fact-checking labels.
+- Content licensing.
+- RSS feeds.
+- Public author portfolios.
+
+Do not display nonfunctional feature buttons.
+
+# 20. REQUIRED WEBSITE PAGES AND URL STRUCTURE
+
+Create multiple dedicated pages. Never place every feature on a single homepage.
+
+### Public pages
+
+1. `/` – Home.
+2. `/explore` – Discover articles.
+3. `/trending` – Trending articles.
+4. `/latest` – Latest publications.
+5. `/featured` – Featured articles.
+6. `/categories` – All categories.
+7. `/categories/[slug]` – Individual category.
+8. `/tags/[slug]` – Individual tag.
+9. `/search` – Search results.
+10. `/blog/[slug]` – Article details.
+11. `/authors` – Discover authors.
+12. `/author/[username]` – Author profile.
+13. `/collections` – Public reading collections.
+14. `/about` – About.
+15. `/contact` – Contact.
+16. `/privacy` – Privacy policy.
+17. `/terms` – Terms and conditions.
+
+### Authentication pages
+
+18. `/auth/sign-in`
+19. `/auth/sign-up`
+20. `/auth/forgot-password`
+21. `/auth/reset-password`
+22. `/auth/verify-email`
+
+### User pages
+
+23. `/following`
+24. `/bookmarks`
+25. `/reading-history`
+26. `/collections/my`
+27. `/notifications`
+28. `/messages`
+29. `/settings/profile`
+30. `/settings/account`
+31. `/settings/privacy`
+32. `/settings/security`
+
+### Author pages
+
+33. `/write`
+34. `/write/preview`
+35. `/edit/[id]`
+36. `/dashboard`
+37. `/dashboard/articles`
+38. `/dashboard/drafts`
+39. `/dashboard/scheduled`
+40. `/dashboard/analytics`
+41. `/dashboard/comments`
+42. `/dashboard/newsletter`
+
+### AI pages
+
+43. `/ai-assistant`
+44. `/ai-assistant/writing`
+45. `/ai-assistant/seo`
+46. `/ai-assistant/translation`
+47. `/ai-assistant/research`
+48. `/ai-assistant/chat`
+
+### Administration pages
+
+49. `/admin`
+50. `/admin/users`
+51. `/admin/articles`
+52. `/admin/categories`
+53. `/admin/tags`
+54. `/admin/comments`
+55. `/admin/reports`
+56. `/admin/settings`
+57. `/admin/analytics`
+58. `/admin/audit-logs`
+
+Use consistent navigation, breadcrumbs and page layouts.
+
+Protect private pages with authentication and server-side role checks.
+
+# 21. RECOMMENDED TECHNOLOGY STACK
+
+Use a modern and maintainable technology stack.
+
+### Frontend
+
+- Next.js.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Reusable UI components.
+- Responsive design.
+- Accessible components.
+
+### Backend
+
+- Next.js server-side functionality.
+- Secure API routes.
+- Server-side business logic.
+- Request validation.
+- Error handling.
+
+### Database
+
+- PostgreSQL.
+- Supabase free tier where appropriate.
+- Database migrations.
+- Appropriate database permissions.
+
+### Authentication
+
+Use an appropriate authentication provider supporting:
+
+- Email/password.
+- Google OAuth.
+- Password reset.
+- Email verification.
+- Secure sessions.
+
+### File storage
+
+Use a storage provider with a usable free tier or a self-hosted alternative.
+
+### Rich text editor
+
+Use TipTap or another suitable open-source editor.
+
+### Search
+
+Use PostgreSQL full-text search initially.
+
+Keep the architecture ready for Meilisearch.
+
+### AI
+
+Use the official `@google/genai` SDK with Gemini API.
+
+### Email
+
+Use configurable SMTP or an email service.
+
+### Hosting
+
+Keep the project compatible with deployment providers offering free tiers.
+
+Do not require paid hosting for the core application.
+
+Explain free-tier restrictions honestly. Do not promise unlimited storage, bandwidth or API usage.
+
+# 22. DATABASE STRUCTURE
+
+Create a proper relational database with tables or equivalent models for:
+
+- Users.
+- User profiles.
+- User roles.
+- Articles.
+- Article revisions.
+- Categories.
+- Article categories.
+- Tags.
+- Article tags.
+- Likes.
+- Reactions.
+- Comments.
+- Comment replies.
+- Followers.
+- Bookmarks.
+- Reading history.
+- Reading collections.
+- Collection articles.
+- Notifications.
+- Messages.
+- Reports.
+- Article views.
+- Author analytics.
+- Newsletter subscribers.
+- Scheduled publications.
+- Audit logs.
+- Website settings.
+- AI usage records, with privacy-conscious retention.
+
+Define:
+
+- Primary keys.
+- Foreign keys.
+- Relationships.
+- Unique constraints.
+- Indexes.
+- Validation rules.
+- Timestamps.
+- Delete behaviour.
+- Access permissions.
+
+Create database migrations and a setup process.
+
+# 23. USER EXPERIENCE AND FUNCTIONALITY RULES
+
+1. Every button must perform its intended action.
+2. Every form must validate input.
+3. Every page must load the correct data.
+4. All navigation links must work.
+5. Search must query actual content.
+6. Article creation must save to the database.
+7. Editing must update the correct article.
+8. Deleting must respect permissions.
+9. Likes and comments must persist.
+10. Bookmarks must be linked to the correct account.
+11. Dashboards must calculate real statistics.
+12. Admin actions must be protected.
+13. Authentication must persist across reloads.
+14. Guest browsing must work without registration.
+15. Show loading, empty, error and success states.
+16. Include confirmation dialogs for destructive actions.
+17. Never present hardcoded statistics as real.
+18. Never fake integration status messages.
+19. Do not leave nonfunctional buttons.
+20. Do not use localStorage as a substitute for server authentication or the database.
+21. AI tools must use actual Gemini responses.
+22. Never report successful AI generation when the API request failed.
+23. Never expose API keys in frontend code.
+
+Use local storage only for suitable preferences and temporary guest-side data.
+
+# 24. DEVELOPMENT PRIORITIES
+
+### Phase 1 – Fully working foundation
+
+Implement:
+
+- Professional design system.
+- Responsive navigation.
+- Homepage.
+- Guest browsing.
+- Registration and login.
+- Google authentication configuration.
+- User profiles.
+- Database integration.
+- Article editor.
+- Drafts and publishing.
+- Blog detail pages.
+- Categories and tags.
+- Search.
+- Likes and comments.
+- Basic admin panel.
+
+### Phase 2 – Professional publishing platform
+
+Implement:
+
+- Author dashboard.
+- Analytics.
+- Following system.
+- Bookmarks.
+- Reading history.
+- Notifications.
+- Article scheduling.
+- Revision history.
+- SEO.
+- Advanced search.
+- Newsletter.
+
+### Phase 3 – Gemini AI integration
+
+Implement and test:
+
+- Gemini backend connection.
+- AI writing assistant.
+- Title and outline generator.
+- Grammar assistance.
+- Article summarisation.
+- SEO assistant.
+- AI translation.
+- Research assistant.
+- AI article discovery chatbot.
+- AI moderation assistance.
+- AI usage limits and error handling.
+
+### Phase 4 – Advanced community
+
+Implement:
+
+- Collections.
+- Audio blogs.
+- Video blogs.
+- Community groups.
+- Collaborative writing.
+- Reading streaks.
+- Advanced moderation.
+
+### Phase 5 – Production readiness
+
+Implement:
+
+- Advanced security.
+- Search optimisation.
+- Database optimisation.
+- Caching.
+- Rate limiting.
+- Backup and restoration.
+- Accessibility testing.
+- Performance testing.
+- Error monitoring.
+- Deployment documentation.
+
+Do not sacrifice working core functionality to create many unfinished features.
+
+# 25. FINAL QUALITY REQUIREMENTS
+
+Before declaring the website complete, test:
+
+### Functional testing
+
+- Can guests explore without signing in?
+- Can visitors register?
+- Can users log in and log out?
+- Can users manage their profiles?
+- Can authors write and publish?
+- Do published articles appear correctly?
+- Can guests read public articles?
+- Does search work?
+- Do categories and tags work?
+- Do likes and comments work?
+- Do bookmarks work?
+- Does the author dashboard show actual statistics?
+- Is the admin panel protected?
+- Can users access only authorised data?
+- Does the website work on mobile?
+- Does the Gemini API connection work?
+- Does the AI assistant generate real responses?
+- Are API keys hidden from the browser?
+- Does the website continue working when Gemini is unavailable?
+
+### Quality testing
+
+- No broken links.
+- No console errors.
+- No missing pages.
+- No nonfunctional buttons.
+- No exposed API keys.
+- No hardcoded credentials.
+- No fake analytics.
+- No fake payment features.
+- No unnecessary paid integrations.
+- No broken images.
+- No layout overflow.
+- No inaccessible navigation.
+- No false AI results.
+
+# 26. HOW I WANT YOU TO BUILD THIS PROJECT
+
+Do not just provide an explanation, wireframe or feature list.
+
+Actually build the website and its source code.
+
+Create:
+
+1. Complete project structure.
+2. Database schema.
+3. Authentication configuration.
+4. Reusable design components.
+5. Navigation and routing.
+6. Main public pages.
+7. Backend APIs.
+8. User and author dashboards.
+9. Admin panel.
+10. Gemini AI integration.
+11. Security configuration.
+12. Deployment configuration.
+
+Use clean, reusable and organised code.
+
+Do not put the entire project in one enormous file.
+
+Separate components, pages, styles, backend logic, configuration, database files and AI integration properly.
+
+Provide complete code for every required file. Do not replace implementation with placeholders such as "add the remaining code here".
+
+Provide step-by-step setup instructions for:
+
+- Creating the database.
+- Setting up authentication.
+- Configuring Google OAuth.
+- Setting environment variables.
+- Creating a new Gemini API key.
+- Adding the Gemini API key to server-side secrets.
+- Installing the Gemini SDK.
+- Connecting file storage.
+- Running the application locally.
+- Testing the website.
+- Testing Gemini functionality.
+- Deploying through an available free-tier option.
+
+Create an `.env.example` containing placeholder values only.
+
+Create `.gitignore` entries for `.env`, `.env.local` and other secret files.
+
+Do not insert any actual API key into generated source code.
+
+Do not claim external integrations are configured when they are not.
+
+If a feature cannot be implemented reliably, explain the actual requirement instead of simulating it.
+
+# FINAL INSTRUCTION
+
+My primary objective is to create a beautiful, highly professional, genuinely functional and completely free blogging platform with multiple dedicated pages.
+
+The two most important principles are:
+
+1. Anyone must be able to explore and read public content as a guest without creating an account.
+2. Every user must be able to create an account and access publishing and community features without paying.
+
+Gemini must be genuinely integrated as the AI engine through a secure backend, using the API key I will configure separately.
+
+Keep the website elegant, fast, secure, accessible, scalable and easy to maintain.
+
+Make it feel like a real, established international publishing and writing community, not a basic blog template or unfinished AI-generated website.
