@@ -5,6 +5,7 @@ import { apiFetch } from '../lib/api';
 import type { Article, Category, PublicUser } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { formatEditorialDate } from '../components/ArticleCard';
+import { DeleteArticleModal } from '../components/DeleteArticleModal';
 
 export function AdminPage({
   section = 'overview',
@@ -22,6 +23,12 @@ export function AdminPage({
   const [siteTagline, setSiteTagline] = useState('');
   const [bannerText, setBannerText] = useState('');
   const [settingsSaved, setSettingsSaved] = useState('');
+  const [deleteTarget, setDeleteTarget] = useState<{ id: number; title: string } | null>(null);
+  const [deletingArticle, setDeletingArticle] = useState(false);
+  const [deleteArticleError, setDeleteArticleError] = useState('');
+  const [deleteUserTarget, setDeleteUserTarget] = useState<{ id: number; displayName: string; username: string } | null>(null);
+  const [deletingUser, setDeletingUser] = useState(false);
+  const [deleteUserError, setDeleteUserError] = useState('');
 
   const isPrivileged = user && (user.role === 'admin' || user.role === 'moderator');
 
@@ -114,9 +121,39 @@ export function AdminPage({
     await loadAdmin();
   };
 
+  const confirmDeleteUser = async () => {
+    if (!deleteUserTarget) return;
+    setDeletingUser(true);
+    setDeleteUserError('');
+    try {
+      await apiFetch(`/api/admin/users/${deleteUserTarget.id}`, { method: 'DELETE' });
+      setDeleteUserTarget(null);
+      await loadAdmin();
+    } catch (err: any) {
+      setDeleteUserError(err?.message || 'Unable to delete this profile.');
+    } finally {
+      setDeletingUser(false);
+    }
+  };
+
   const updateArticle = async (articleId: number, patch: Record<string, unknown>) => {
     await apiFetch(`/api/admin/articles/${articleId}`, { method: 'PATCH', body: JSON.stringify(patch) });
     await loadAdmin();
+  };
+
+  const confirmDeleteArticle = async () => {
+    if (!deleteTarget) return;
+    setDeletingArticle(true);
+    setDeleteArticleError('');
+    try {
+      await apiFetch(`/api/articles/${deleteTarget.id}`, { method: 'DELETE' });
+      setDeleteTarget(null);
+      await loadAdmin();
+    } catch (err: any) {
+      setDeleteArticleError(err?.message || 'Unable to delete this article.');
+    } finally {
+      setDeletingArticle(false);
+    }
   };
 
   const createCategory = async (e: React.FormEvent) => {
@@ -227,6 +264,9 @@ export function AdminPage({
             <div className="rounded-xl border border-line bg-surface overflow-x-auto">
               <div className="px-6 py-4 border-b border-line">
                 <h2 className="font-serif text-xl font-semibold">Community Members ({overview.users.length})</h2>
+                <p className="mt-0.5 text-xs text-ink-muted">
+                  Toggle Verified to show or hide a zero-article profile in the public Authors Directory, or click Delete to permanently remove an account.
+                </p>
               </div>
               <table className="w-full text-left text-sm border-collapse">
                 <thead>
@@ -239,11 +279,18 @@ export function AdminPage({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line/70">
-                  {overview.users.map((u: PublicUser & { email: string }) => (
+                  {overview.users.map((u: PublicUser & { email: string }) => {
+                    const publishedCount = (overview.articles as Article[]).filter(
+                      (a) => a.authorId === u.id && a.status === 'published',
+                    ).length;
+                    const isSelf = u.id === user.id;
+                    return (
                     <tr key={u.id}>
                       <td className="px-6 py-3">
                         <p className="font-medium">{u.displayName}</p>
-                        <p className="text-xs text-ink-muted">@{u.username} · {u.email}</p>
+                        <p className="text-xs text-ink-muted">
+                          @{u.username} · {u.email} · {publishedCount} published {publishedCount === 1 ? 'essay' : 'essays'}
+                        </p>
                       </td>
                       <td className="px-4 py-3">
                         <select
@@ -269,13 +316,13 @@ export function AdminPage({
                           {u.isVerifiedAuthor ? 'Verified' : 'Verify'}
                         </button>
                       </td>
-                      <td className="px-6 py-3 text-right space-x-2 text-xs">
+                      <td className="px-6 py-3 text-right whitespace-nowrap space-x-3 text-xs">
                         {u.status === 'active' ? (
                           <button
                             type="button"
-                            disabled={user.role !== 'admin'}
+                            disabled={user.role !== 'admin' || isSelf}
                             onClick={() => updateUser(u.id, { status: 'suspended' })}
-                            className="text-red-700 dark:text-red-400 hover:underline"
+                            className="text-amber-700 dark:text-amber-400 hover:underline disabled:opacity-40 disabled:no-underline"
                           >
                             Suspend
                           </button>
@@ -289,9 +336,22 @@ export function AdminPage({
                             Restore
                           </button>
                         )}
+                        {user.role === 'admin' && !isSelf && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setDeleteUserError('');
+                              setDeleteUserTarget({ id: u.id, displayName: u.displayName, username: u.username });
+                            }}
+                            className="text-red-700 dark:text-red-400 hover:underline font-medium"
+                          >
+                            Delete
+                          </button>
+                        )}
                       </td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -310,7 +370,8 @@ export function AdminPage({
                     <th className="px-4 py-3">Author</th>
                     <th className="px-4 py-3">Featured</th>
                     <th className="px-4 py-3">Editor&apos;s Pick</th>
-                    <th className="px-6 py-3 text-right">Status</th>
+                    <th className="px-4 py-3">Status</th>
+                    <th className="px-6 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line/70">
@@ -338,7 +399,7 @@ export function AdminPage({
                           {a.isEditorsPick ? "Editor's Pick" : 'Mark Pick'}
                         </button>
                       </td>
-                      <td className="px-6 py-3 text-right text-xs">
+                      <td className="px-4 py-3 text-xs">
                         <select
                           value={a.status}
                           onChange={(e) => updateArticle(a.id, { status: e.target.value })}
@@ -348,6 +409,23 @@ export function AdminPage({
                           <option value="draft">Draft</option>
                           <option value="archived">Archived</option>
                         </select>
+                      </td>
+                      <td className="px-6 py-3 text-right text-xs whitespace-nowrap space-x-3">
+                        <Link to={`/edit/${a.id}`} className="text-accent hover:underline font-medium">
+                          Edit
+                        </Link>
+                        {user.role === 'admin' && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setDeleteArticleError('');
+                              setDeleteTarget({ id: a.id, title: a.title });
+                            }}
+                            className="text-red-700 dark:text-red-400 hover:underline font-medium"
+                          >
+                            Delete
+                          </button>
+                        )}
                       </td>
                     </tr>
                   ))}
@@ -488,6 +566,61 @@ export function AdminPage({
               ))}
             </div>
           )}
+        </div>
+      )}
+      {deleteTarget && (
+        <DeleteArticleModal
+          title={deleteTarget.title}
+          deleting={deletingArticle}
+          error={deleteArticleError}
+          onCancel={() => {
+            if (!deletingArticle) {
+              setDeleteTarget(null);
+              setDeleteArticleError('');
+            }
+          }}
+          onConfirm={confirmDeleteArticle}
+        />
+      )}
+      {deleteUserTarget && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-user-modal-title"
+        >
+          <div className="max-w-sm w-full p-6 rounded-xl bg-surface border border-line shadow-xl">
+            <h2 id="delete-user-modal-title" className="font-serif text-xl font-semibold text-ink">
+              Delete Profile?
+            </h2>
+            <p className="mt-2 text-sm text-ink-secondary">
+              Are you sure you want to permanently delete &ldquo;{deleteUserTarget.displayName}&rdquo; (@{deleteUserTarget.username}) and all of their remaining drafts, comments, and data? This cannot be undone.
+            </p>
+            {deleteUserError && (
+              <p className="mt-3 text-xs text-red-700 dark:text-red-400">{deleteUserError}</p>
+            )}
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                disabled={deletingUser}
+                onClick={() => {
+                  setDeleteUserTarget(null);
+                  setDeleteUserError('');
+                }}
+                className="px-4 py-2 rounded-lg border border-line-strong text-xs font-medium text-ink hover:bg-soft disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={deletingUser}
+                onClick={confirmDeleteUser}
+                className="px-4 py-2 rounded-lg bg-red-700 text-white text-xs font-medium hover:bg-red-800 disabled:opacity-60"
+              >
+                {deletingUser ? 'Deleting...' : 'Delete Permanently'}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

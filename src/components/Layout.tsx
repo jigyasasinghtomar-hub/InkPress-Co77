@@ -477,6 +477,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   <Link to="/bookmarks" className="block py-2 text-sm text-ink-secondary">Bookmarks</Link>
                   <Link to="/notifications" className="block py-2 text-sm text-ink-secondary">Notifications</Link>
                   <Link to="/settings/profile" className="block py-2 text-sm text-ink-secondary">Settings</Link>
+                  {(user.role === 'admin' || user.role === 'moderator') && (
+                    <Link to="/admin" className="block py-2 text-sm font-medium text-accent">
+                      Administration
+                    </Link>
+                  )}
                 </>
               )}
             </div>

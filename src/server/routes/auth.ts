@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import { Router } from 'express';
-import { count, eq } from 'drizzle-orm';
+import { and, count, eq } from 'drizzle-orm';
 import { db } from '../../db/index.ts';
 import { auditLogs, notifications, passwordResets, users } from '../../db/schema.ts';
 import { ensureSeeded } from '../../db/seed.ts';
@@ -77,7 +77,7 @@ router.post('/register', async (req, res) => {
       link: '/write',
     });
 
-    const token = signSessionToken({
+    const token = await signSessionToken({
       userId: created.id,
       uid: created.uid,
       email: created.email,
@@ -122,7 +122,7 @@ router.post('/login', async (req, res) => {
       user.status = 'active';
     }
 
-    const token = signSessionToken({
+    const token = await signSessionToken({
       userId: user.id,
       uid: user.uid,
       email: user.email,
@@ -169,7 +169,7 @@ router.get('/me', optionalAuth, async (req: AuthRequest, res) => {
     const unreadRows = await db
       .select({ value: count() })
       .from(notifications)
-      .where(eq(notifications.userId, req.authUser.id));
+      .where(and(eq(notifications.userId, req.authUser.id), eq(notifications.isRead, false)));
 
     return res.json({
       user: sanitizeSelfUser(req.authUser),
@@ -295,7 +295,7 @@ router.post('/claim-admin', requireAuth, async (req: AuthRequest, res) => {
       targetId: String(updated.id),
     });
 
-    const token = signSessionToken({
+    const token = await signSessionToken({
       userId: updated.id,
       uid: updated.uid,
       email: updated.email,
@@ -375,9 +375,10 @@ router.patch('/settings/privacy', requireAuth, async (req: AuthRequest, res) => 
     }
     if (notificationPrefs && typeof notificationPrefs === 'object') {
       updates.notificationPrefs = {
-        comments: Boolean(notificationPrefs.comments ?? true),
-        followers: Boolean(notificationPrefs.followers ?? true),
-        newsletter: Boolean(notificationPrefs.newsletter ?? true),
+        comments: Boolean(notificationPrefs.comments ?? me.notificationPrefs?.comments ?? true),
+        followers: Boolean(notificationPrefs.followers ?? me.notificationPrefs?.followers ?? true),
+        newsletter: Boolean(notificationPrefs.newsletter ?? me.notificationPrefs?.newsletter ?? true),
+        newPosts: Boolean(notificationPrefs.newPosts ?? me.notificationPrefs?.newPosts ?? true),
       };
     }
 

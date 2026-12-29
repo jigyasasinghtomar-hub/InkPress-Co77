@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { desc, eq, inArray } from 'drizzle-orm';
+import { count, desc, eq, inArray } from 'drizzle-orm';
 import { db } from '../../db/index.ts';
 import {
   aiUsageLogs,
@@ -214,6 +214,49 @@ router.patch('/admin/users/:id', requireRoles(['admin']), async (req: AuthReques
   } catch (err) {
     console.error('Admin user update error:', err);
     return res.status(500).json({ error: 'Unable to update user.' });
+  }
+});
+
+router.delete('/admin/users/:id', requireRoles(['admin']), async (req: AuthRequest, res) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ error: 'Invalid user ID.' });
+    }
+    if (id === req.authUser!.id) {
+      return res.status(400).json({ error: 'Use Settings → Delete My Account to remove your own account.' });
+    }
+
+    const [target] = await db.select().from(users).where(eq(users.id, id)).limit(1);
+    if (!target) {
+      return res.status(404).json({ error: 'User not found.' });
+    }
+
+    if (target.role === 'admin') {
+      const [{ value: adminCount }] = await db
+        .select({ value: count() })
+        .from(users)
+        .where(eq(users.role, 'admin'));
+      if (Number(adminCount) <= 1) {
+        return res.status(400).json({ error: 'Cannot delete the last administrator account.' });
+      }
+    }
+
+    await db.delete(users).where(eq(users.id, id));
+
+    await db.insert(auditLogs).values({
+      actorId: req.authUser!.id,
+      actorEmail: req.authUser!.email,
+      action: 'admin_delete_user',
+      targetType: 'user',
+      targetId: String(id),
+      metadata: { deletedEmail: target.email, deletedUsername: target.username },
+    });
+
+    return res.json({ deleted: true, message: 'Profile permanently deleted.' });
+  } catch (err) {
+    console.error('Admin user delete error:', err);
+    return res.status(500).json({ error: 'Unable to delete user profile.' });
   }
 });
 

@@ -2,14 +2,64 @@ import crypto from 'node:crypto';
 import type { NextFunction, Request, Response } from 'express';
 import { eq } from 'drizzle-orm';
 import { db } from '../db/index.ts';
-import { users } from '../db/schema.ts';
+import { siteSettings, users } from '../db/schema.ts';
 import { adminAuth } from './firebase-admin.ts';
 
 const EPHEMERAL_SECRET = crypto.randomBytes(32).toString('hex');
+const SESSION_SECRET_SETTINGS_KEY = 'auth_session_secret';
 export const SESSION_COOKIE_NAME = 'inkpress_session';
+let cachedDbSessionSecret: string | null = null;
+let sessionSecretPromise: Promise<string> | null = null;
 
-function getSessionSecret(): string {
-  return process.env.SESSION_SECRET?.trim() || EPHEMERAL_SECRET;
+async function getSessionSecret(): Promise<string> {
+  const envSecret = process.env.SESSION_SECRET?.trim();
+  if (envSecret && envSecret.length >= 16) {
+    return envSecret;
+  }
+  if (cachedDbSessionSecret) {
+    return cachedDbSessionSecret;
+  }
+  if (!sessionSecretPromise) {
+    sessionSecretPromise = (async () => {
+      try {
+        const [existing] = await db
+          .select({ value: siteSettings.value })
+          .from(siteSettings)
+          .where(eq(siteSettings.key, SESSION_SECRET_SETTINGS_KEY))
+          .limit(1);
+        const existingSecret = (existing?.value as { secret?: string } | undefined)?.secret;
+        if (typeof existingSecret === 'string' && existingSecret.length >= 32) {
+          cachedDbSessionSecret = existingSecret;
+          return existingSecret;
+        }
+
+        const generated = crypto.randomBytes(32).toString('hex');
+        await db
+          .insert(siteSettings)
+          .values({ key: SESSION_SECRET_SETTINGS_KEY, value: { secret: generated } })
+          .onConflictDoNothing({ target: siteSettings.key });
+
+        const [stored] = await db
+          .select({ value: siteSettings.value })
+          .from(siteSettings)
+          .where(eq(siteSettings.key, SESSION_SECRET_SETTINGS_KEY))
+          .limit(1);
+        const storedSecret = (stored?.value as { secret?: string } | undefined)?.secret;
+        if (typeof storedSecret === 'string' && storedSecret.length >= 32) {
+          cachedDbSessionSecret = storedSecret;
+          return storedSecret;
+        }
+        cachedDbSessionSecret = generated;
+        return generated;
+      } catch (err) {
+        console.error('Failed to load persisted session secret, using in-memory fallback:', err);
+        return EPHEMERAL_SECRET;
+      } finally {
+        sessionSecretPromise = null;
+      }
+    })();
+  }
+  return sessionSecretPromise;
 }
 
 function isHttpsRequest(req: Request): boolean {
@@ -76,26 +126,28 @@ export interface SessionPayload {
   exp: number;
 }
 
-export function signSessionToken(payload: Omit<SessionPayload, 'exp'>): string {
+export async function signSessionToken(payload: Omit<SessionPayload, 'exp'>): Promise<string> {
+  const secret = await getSessionSecret();
   const fullPayload: SessionPayload = {
     ...payload,
     exp: Date.now() + 1000 * 60 * 60 * 24 * 7, // 7 days
   };
   const data = Buffer.from(JSON.stringify(fullPayload)).toString('base64url');
   const sig = crypto
-    .createHmac('sha256', getSessionSecret())
+    .createHmac('sha256', secret)
     .update(data)
     .digest('base64url');
   return `ink.${data}.${sig}`;
 }
 
-export function verifySessionToken(token: string): SessionPayload | null {
+export async function verifySessionToken(token: string): Promise<SessionPayload | null> {
   if (!token.startsWith('ink.')) return null;
   const parts = token.split('.');
   if (parts.length !== 3) return null;
   const [, data, sig] = parts;
+  const secret = await getSessionSecret();
   const expectedSig = crypto
-    .createHmac('sha256', getSessionSecret())
+    .createHmac('sha256', secret)
     .update(data)
     .digest('base64url');
   const sigBuf = Buffer.from(sig);
@@ -184,7 +236,7 @@ export async function resolveOptionalUser(req: AuthRequest): Promise<DbUser | un
   if (!token) return undefined;
 
   if (token.startsWith('ink.')) {
-    const payload = verifySessionToken(token);
+    const payload = await verifySessionToken(token);
     if (!payload) return undefined;
     const rows = await db.select().from(users).where(eq(users.id, payload.userId)).limit(1);
     const user = rows[0];

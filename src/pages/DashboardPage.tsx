@@ -160,7 +160,15 @@ export function DashboardPage({
           <p className="text-xs font-medium text-ink-muted">Writer&apos;s Studio</p>
           <h1 className="mt-1 font-serif text-3xl font-semibold">Author Dashboard</h1>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          {(user.role === 'admin' || user.role === 'moderator') && (
+            <Link
+              to="/admin"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-accent text-accent text-xs font-medium hover:bg-soft"
+            >
+              Administration
+            </Link>
+          )}
           <button
             type="button"
             onClick={exportCsvReport}
